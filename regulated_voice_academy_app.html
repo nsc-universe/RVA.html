@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regulated Voice Academy™ — Your Custom Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D0D0D;
+    --paper: #F5F0E8;
+    --accent: #C8302A;
+    --gold: #C8963E;
+    --muted: #7A7265;
+    --deep: #1A1209;
+    --cream: #EDE8DC;
+    --line: rgba(13,13,13,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* HEADER */
+  .header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+
+  .logo span { color: var(--accent); }
+
+  .tagline {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* SCREENS */
+  .screen {
+    display: none;
+    min-height: 100vh;
+    padding-top: 5rem;
+  }
+
+  .screen.active { display: block; }
+
+  /* LANDING */
+  #landing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+  }
+
+  #landing.active { display: flex; }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title .line2 { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-sub em { color: var(--ink); font-style: italic; font-weight: 500; }
+
+  .divider-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin: 2rem auto;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .start-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.15em;
+    padding: 1rem 3rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .start-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+
+  .start-btn:hover { transform: translateY(-2px); }
+  .start-btn:hover::after { transform: translateX(0); }
+  .start-btn span { position: relative; z-index: 1; }
+
+  .framework-tags {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* INTAKE SCREEN */
+  #intake { display: none; }
+  #intake.active { display: block; }
+
+  .intake-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+
+  .progress-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 3rem;
+  }
+
+  .progress-seg {
+    height: 3px;
+    flex: 1;
+    background: var(--line);
+    transition: background 0.4s;
+  }
+
+  .progress-seg.done { background: var(--accent); }
+  .progress-seg.active { background: var(--gold); }
+
+  .step-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .question-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  .question-sub {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  /* CHOICE CARDS */
+  .choices {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .choice-card {
+    padding: 1.1rem 1.4rem;
+    border: 1.5px solid var(--line);
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .choice-card:hover {
+    border-color: var(--ink);
+    background: var(--cream);
+  }
+
+  .choice-card.selected {
+    border-color: var(--accent);
+    background: rgba(200,48,42,0.05);
+  }
+
+  .choice-card.selected .choice-marker {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .choice-marker {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .choice-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .choice-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    font-weight: 300;
+  }
+
+  /* TEXT INPUT */
+  .text-input {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 1.5px solid var(--line);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .text-input:focus { border-color: var(--ink); }
+
+  .text-input::placeholder { color: var(--muted); }
+
+  /* NAV */
+  .step-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .btn-back {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    padding: 0.5rem 0;
+    transition: color 0.2s;
+  }
+
+  .btn-back:hover { color: var(--ink); }
+
+  .btn-next {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    padding: 0.75rem 2.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-next::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+
+  .btn-next:hover::after { transform: translateX(0); }
+  .btn-next span { position: relative; z-index: 1; }
+  .btn-next:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-next:disabled::after { display: none; }
+
+  /* LOADING */
+  #loading { display: none; }
+  #loading.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .loading-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .loading-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .breath-orb {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: breathe 4s ease-in-out infinite;
+    margin-bottom: 1.5rem;
+  }
+
+  .breath-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: fadeText 4s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.5); opacity: 1; }
+  }
+
+  @keyframes fadeText {
+    0% { content: 'inhale'; opacity: 0; }
+    25% { opacity: 1; }
+    50% { opacity: 0.4; }
+    75% { opacity: 0.8; }
+    100% { opacity: 0; }
+  }
+
+  /* RESULT */
+  #result { display: none; }
+  #result.active { display: block; }
+
+  .result-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 2rem 6rem;
+  }
+
+  .result-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .result-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-name .name-accent { color: var(--accent); }
+
+  .result-identity-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .identity-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .identity-chip.gold { background: var(--gold); }
+
+  .section-block {
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.5s;
+  }
+
+  .section-block.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-body {
+    font-size: 0.92rem;
+    color: #2a2a2a;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .section-body strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* MODULE GRID */
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 1rem;
+  }
+
+  .module-card {
+    background: var(--paper);
+    padding: 1.2rem;
+  }
+
+  .module-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .module-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+    color: var(--ink);
+  }
+
+  .module-focus {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.4;
+    font-weight: 300;
+  }
+
+  /* TIER RECOMMENDATION */
+  .tier-card {
+    border: 2px solid var(--accent);
+    padding: 1.5rem;
+    margin-top: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tier-card::before {
+    content: 'RECOMMENDED';
+    position: absolute;
+    top: 0.75rem; right: -2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    background: var(--accent);
+    color: white;
+    padding: 0.25rem 2.5rem;
+    transform: rotate(45deg) translateX(1rem);
+  }
+
+  .tier-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .tier-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .tier-includes {
+    list-style: none;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .tier-includes li {
+    font-size: 0.85rem;
+    color: #2a2a2a;
+    display: flex;
+    gap: 0.6rem;
+    line-height: 1.4;
+  }
+
+  .tier-includes li::before {
+    content: '→';
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  /* FIRST DRILL */
+  .drill-box {
+    background: var(--deep);
+    color: var(--paper);
+    padding: 2rem;
+    margin-top: 1rem;
+  }
+
+  .drill-box .drill-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .drill-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    color: white;
+  }
+
+  .drill-instruction {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.75);
+    font-weight: 300;
+  }
+
+  /* CTA */
+  .cta-block {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2.5rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .cta-sub {
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.65);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .cta-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    padding: 0.85rem 2.5rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .cta-btn:hover { opacity: 0.85; }
+
+  .restart-link {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .restart-link:hover { color: var(--ink); }
+
+  /* MULTISELECT NOTE */
+  .multi-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-in {
+    animation: fadeUp 0.5s forwards;
+  }
+
+  /* MEDIA */
+  @media (max-width: 600px) {
+    .header { padding: 1rem; }
+    .tagline { display: none; }
+    .intake-container, .result-container { padding: 2rem 1.2rem 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">Regulated Voice <span>Academy™</span></div>
+  <div class="tagline">E-Motional Athletics™ Applied Communication</div>
+</header>
+
+<!-- LANDING -->
+<div id="landing" class="screen active">
+  <div class="eyebrow">NSC Universe · Self-Care Olympian Series</div>
+  <div class="hero-title">
+    YOUR VOICE.<br>
+    <span class="line2">YOUR TRACK.</span>
+  </div>
+  <div class="divider-rule"></div>
+  <p class="hero-sub">
+    This isn't a generic course. It's a <em>regulated communication system</em> built around your identity, your pressure points, and what you actually need your voice to do.
+  </p>
+  <button class="start-btn" onclick="goToIntake()"><span>Build My Custom Track →</span></button>
+  <div class="framework-tags">
+    <span class="tag">Builder</span>
+    <span class="tag">Scholar</span>
+    <span class="tag">Facilitator</span>
+    <span class="tag">Public Voice</span>
+    <span class="tag">Strategic Operator</span>
+  </div>
+</div>
+
+<!-- INTAKE -->
+<div id="intake" class="screen">
+  <div class="intake-container">
+    <div class="progress-bar" id="progressBar"></div>
+    <div id="stepContent"></div>
+    <div class="step-nav">
+      <button class="btn-back" id="backBtn" onclick="goBack()">← Back</button>
+      <button class="btn-next" id="nextBtn" onclick="goNext()"><span id="nextLabel">Continue →</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading" class="screen">
+  <div class="breath-orb"></div>
+  <p class="breath-label" id="breathLabel">building your track...</p>
+  <div class="loading-title">CALIBRATING</div>
+  <p class="loading-sub">Your regulated voice system is being assembled.</p>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="screen">
+  <div class="result-container" id="resultContent"></div>
+</div>
+
+<script>
+// ============================================================
+// DATA: QUESTIONS
+// ============================================================
+const STEPS = [
+  {
+    id: 'name',
+    type: 'text',
+    label: 'Step 1 of 7',
+    title: 'What do we call you?',
+    sub: 'This track will be addressed to you personally.',
+    placeholder: 'Your first name...',
+    key: 'name'
+  },
+  {
+    id: 'roles',
+    type: 'multiselect',
+    label: 'Step 2 of 7',
+    title: 'Which identities do you operate in?',
+    sub: 'Select all that apply. Your track will be built around these roles.',
+    multi: true,
+    key: 'roles',
+    options: [
+      { value: 'builder', label: 'The Builder', desc: 'Entrepreneur, founder, operator — you build things and need people to fund or follow you.' },
+      { value: 'scholar', label: 'The Scholar', desc: 'Researcher, PhD candidate, academic — precision and credibility are everything.' },
+      { value: 'facilitator', label: 'The Facilitator', desc: 'You run rooms, workshops, games, activations — you need to hold energy and move groups.' },
+      { value: 'public', label: 'The Public Voice', desc: 'Podcaster, content creator, speaker — you deliver ideas to audiences.' },
+      { value: 'operator', label: 'The Strategic Operator', desc: 'Negotiator, partner, executive — you move deals and influence systems.' }
+    ]
+  },
+  {
+    id: 'primary_goal',
+    type: 'single',
+    label: 'Step 3 of 7',
+    title: 'What do you need your voice to do most right now?',
+    sub: 'Choose the one that feels most urgent.',
+    key: 'primary_goal',
+    options: [
+      { value: 'funding', label: 'Raise money / unlock funding', desc: 'Investors, grants, sponsors, or partners.' },
+      { value: 'authority', label: 'Command authority in rooms', desc: 'People underestimate you or overlook you when you speak.' },
+      { value: 'clarity', label: 'Stop rambling — speak with structure', desc: 'You have the ideas but lose the thread mid-sentence.' },
+      { value: 'defense', label: 'Defend work under academic pressure', desc: 'Dissertation, viva, committee, or peer review.' },
+      { value: 'presence', label: 'Build presence as a public voice', desc: 'Podcast, keynote, media, or content.' }
+    ]
+  },
+  {
+    id: 'pressure',
+    type: 'single',
+    label: 'Step 4 of 7',
+    title: 'Where does your voice break down under pressure?',
+    sub: 'Be precise. This is your fracture point — and it\'s exactly where we train.',
+    key: 'pressure',
+    options: [
+      { value: 'rush', label: 'I rush — the words speed up and tumble', desc: 'Adrenaline takes over and pace collapses.' },
+      { value: 'blank', label: 'I go blank — I forget what I was going to say', desc: 'The idea disappears mid-sentence.' },
+      { value: 'apologize', label: 'I soften — I hedge, qualify, and apologize', desc: 'The confidence drains as I speak.' },
+      { value: 'pitch', label: 'My pitch rises — I sound uncertain', desc: 'Statements turn into questions.' },
+      { value: 'breathe', label: 'I run out of breath — I gasp or trail off', desc: 'The body gives out before the idea does.' }
+    ]
+  },
+  {
+    id: 'stakes',
+    type: 'single',
+    label: 'Step 5 of 7',
+    title: 'What are the stakes of improving your voice?',
+    sub: 'What changes in your life when your communication is fully calibrated?',
+    key: 'stakes',
+    options: [
+      { value: 'capital', label: 'I get funded / paid what I\'m worth', desc: 'Money follows when I can speak with authority.' },
+      { value: 'recognition', label: 'I get recognized as the expert I am', desc: 'My credentials finally match my delivery.' },
+      { value: 'influence', label: 'I move people to action', desc: 'My ideas land and people follow through.' },
+      { value: 'opportunity', label: 'Doors open — speaking invites, partnerships, platforms', desc: 'My voice becomes an asset, not an obstacle.' },
+      { value: 'confidence', label: 'I stop shrinking — I stop holding back', desc: 'I finally say what I mean and mean what I say.' }
+    ]
+  },
+  {
+    id: 'commitment',
+    type: 'single',
+    label: 'Step 6 of 7',
+    title: 'How much time can you commit per day?',
+    sub: 'Consistent daily practice beats sporadic long sessions. Be honest.',
+    key: 'commitment',
+    options: [
+      { value: '10', label: '10 minutes / day', desc: 'Tight schedule. We work in precision micro-drills.' },
+      { value: '20', label: '15–20 minutes / day', desc: 'The standard track. Full training protocol.' },
+      { value: '30', label: '30+ minutes / day', desc: 'Accelerated. We layer identity tracks simultaneously.' }
+    ]
+  },
+  {
+    id: 'sentence',
+    type: 'text_long',
+    label: 'Step 7 of 7',
+    title: 'Finish this sentence out loud — then type what happened:',
+    sub: '"I am building [what] for [whom] and I need [what resource or recognition] to make it real."',
+    placeholder: 'Type what happened in your body when you said that. Did you stumble? Feel apprehensive? Rush through it? This is your data.',
+    key: 'sentence'
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentStep = 0;
+let answers = {};
+const multiSelects = {};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function goToIntake() {
+  document.getElementById('landing').classList.remove('active');
+  document.getElementById('intake').classList.add('active');
+  renderStep();
+}
+
+function renderStep() {
+  const step = STEPS[currentStep];
+  const bar = document.getElementById('progressBar');
+  bar.innerHTML = STEPS.map((s, i) => {
+    let cls = 'progress-seg';
+    if (i < currentStep) cls += ' done';
+    if (i === currentStep) cls += ' active';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+
+  const content = document.getElementById('stepContent');
+  content.innerHTML = buildStepHTML(step);
+  content.classList.remove('slide-in');
+  void content.offsetWidth;
+  content.classList.add('slide-in');
+
+  document.getElementById('backBtn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+  document.getElementById('nextLabel').textContent = currentStep === STEPS.length - 1 ? 'Build My Track →' : 'Continue →';
+
+  updateNextBtn();
+}
+
+function buildStepHTML(step) {
+  let html = `<div class="step-label">${step.label}</div>
+    <h2 class="question-title">${step.title}</h2>
+    <p class="question-sub">${step.sub}</p>`;
+
+  if (step.type === 'text') {
+    const val = answers[step.key] || '';
+    html += `<input type="text" class="text-input" style="min-height:52px;resize:none;" 
+      placeholder="${step.placeholder}" value="${val}"
+      oninput="answers['${step.key}']=this.value;updateNextBtn()" id="textInput">`;
+
+  } else if (step.type === 'text_long') {
+    const val = answers[step.key] || '';
+    html += `<textarea class="text-input" placeholder="${step.placeholder}"
+      oninput="answers['${step.key}']=this.value;updateNextBtn()" id="textInput">${val}</textarea>`;
+
+  } else if (step.type === 'single') {
+    html += `<div class="choices">`;
+    step.options.forEach((opt, i) => {
+      const sel = answers[step.key] === opt.value ? 'selected' : '';
+      html += `<button class="choice-card ${sel}" onclick="selectSingle('${step.key}','${opt.value}',this)">
+        <div class="choice-marker">${String.fromCharCode(65+i)}</div>
+        <div>
+          <div class="choice-label">${opt.label}</div>
+          ${opt.desc ? `<div class="choice-desc">${opt.desc}</div>` : ''}
+        </div>
+      </button>`;
+    });
+    html += `</div>`;
+
+  } else if (step.type === 'multiselect') {
+    if (!multiSelects[step.key]) multiSelects[step.key] = new Set(answers[step.key] || []);
+    html += `<p class="multi-note">Select all that apply</p><div class="choices">`;
+    step.options.forEach((opt, i) => {
+      const sel = multiSelects[step.key].has(opt.value) ? 'selected' : '';
+      html += `<button class="choice-card ${sel}" onclick="toggleMulti('${step.key}','${opt.value}',this)">
+        <div class="choice-marker">${String.fromCharCode(65+i)}</div>
+        <div>
+          <div class="choice-label">${opt.label}</div>
+          ${opt.desc ? `<div class="choice-desc">${opt.desc}</div>` : ''}
+        </div>
+      </button>`;
+    });
+    html += `</div>`;
+  }
+
+  return html;
+}
+
+function selectSingle(key, value, el) {
+  answers[key] = value;
+  document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('.choice-marker').style.cssText = '';
+  updateNextBtn();
+}
+
+function toggleMulti(key, value, el) {
+  if (!multiSelects[key]) multiSelects[key] = new Set();
+  if (multiSelects[key].has(value)) {
+    multiSelects[key].delete(value);
+    el.classList.remove('selected');
+  } else {
+    multiSelects[key].add(value);
+    el.classList.add('selected');
+  }
+  answers[key] = [...multiSelects[key]];
+  updateNextBtn();
+}
+
+function updateNextBtn() {
+  const step = STEPS[currentStep];
+  const btn = document.getElementById('nextBtn');
+  let valid = false;
+  if (step.type === 'text' || step.type === 'text_long') {
+    valid = (answers[step.key] || '').trim().length > 1;
+  } else if (step.type === 'single') {
+    valid = !!answers[step.key];
+  } else if (step.type === 'multiselect') {
+    valid = (answers[step.key] || []).length > 0;
+  }
+  btn.disabled = !valid;
+}
+
+function goNext() {
+  if (currentStep < STEPS.length - 1) {
+    currentStep++;
+    renderStep();
+  } else {
+    generateResult();
+  }
+}
+
+function goBack() {
+  if (currentStep > 0) { currentStep--; renderStep(); }
+}
+
+// ============================================================
+// RESULT GENERATION
+// ============================================================
+function generateResult() {
+  document.getElementById('intake').classList.remove('active');
+  document.getElementById('loading').classList.add('active');
+
+  const breathPhrases = ['building your track...','calibrating your voice...','sequencing your path...','regulating the system...'];
+  let pi = 0;
+  const lbl = document.getElementById('breathLabel');
+  const phraseInterval = setInterval(() => {
+    pi = (pi + 1) % breathPhrases.length;
+    lbl.textContent = breathPhrases[pi];
+  }, 1800);
+
+  setTimeout(() => {
+    clearInterval(phraseInterval);
+    document.getElementById('loading').classList.remove('active');
+    document.getElementById('result').classList.add('active');
+    buildResultHTML();
+    revealSections();
+  }, 4200);
+}
+
+function buildResultHTML() {
+  const a = answers;
+  const name = a.name || 'Athlete';
+  const roles = a.roles || ['builder'];
+  const goal = a.primary_goal || 'authority';
+  const pressure = a.pressure || 'rush';
+  const stakes = a.stakes || 'capital';
+  const commitment = a.commitment || '20';
+  const sentence = a.sentence || '';
+
+  const roleLabels = { builder:'Builder', scholar:'Scholar', facilitator:'Facilitator', public:'Public Voice', operator:'Strategic Operator' };
+  const goalMap = {
+    funding: { label:'Funding & Leverage', color:'gold' },
+    authority: { label:'Room Authority', color:'' },
+    clarity: { label:'Structural Clarity', color:'' },
+    defense: { label:'Academic Defense', color:'' },
+    presence: { label:'Public Presence', color:'gold' }
+  };
+  const pressureMap = {
+    rush: { title:'Pace Collapse Under Load', drill:'Slow it down 30% from what feels natural. Record yourself reading: "Recovery access without structural clarity collapses under load." Listen back — where did speed return?' },
+    blank: { title:'Retrieval Interference', drill:'Anchor drill: Before you speak, say your anchor phrase: "Three things I know." Then list them. The anchor stops the blank.' },
+    apologize: { title:'Confidence Drain Mid-Delivery', drill:'Replace every "I think," "maybe," and "just" with a pause. Say the sentence again without the softener. Record both. Hear the difference.' },
+    pitch: { title:'Upward Inflection Under Uncertainty', drill:'Drop your pitch at every sentence ending for 5 minutes. Say: "This is the work. This is the evidence. This is the conclusion." No questions.' },
+    breathe: { title:'Breath-Voice Disconnect', drill:'Take a full diaphragm breath before every sentence. Say: "Structure inside the storm." Feel your chest, not your throat. Run 10 reps.' }
+  };
+  const tierMap = {
+    funding: { name:'⚡ ENDURANCE', price:'$97/mo', includes:['Full 12-Month Curriculum','Money Voice Module (Month 9)','Funding Language Drills','Live Monthly Group Coaching','Stress Simulation Track'] },
+    authority: { name:'🎙️ AUTHORITY', price:'$47/mo', includes:['Full Phase 1–2 Training','Resonance & Authority Modules','Structural Speaking Frameworks','Weekly Challenge Library'] },
+    clarity: { name:'🎙️ AUTHORITY', price:'$47/mo', includes:['Full Phase 1–2','Structural Speaking (M2)','Memory + Retrieval (M3)','3-Point Framework Training'] },
+    defense: { name:'⚡ ENDURANCE', price:'$97/mo', includes:['Full Curriculum','Scholar Voice Month (M4)','Defense Simulation (M11)','Mock Defense Audio Sessions'] },
+    presence: { name:'🎙️ AUTHORITY', price:'$47/mo', includes:['Public Voice Month (M6)','Intellectual Compression (M10)','Podcast Monologue Training','Narrative Pacing Drills'] }
+  };
+
+  const modules = buildModules(roles, goal, commitment);
+  const tier = tierMap[goal] || tierMap.authority;
+  const press = pressureMap[pressure] || pressureMap.rush;
+  const goalInfo = goalMap[goal] || goalMap.authority;
+
+  const html = `
+    <div class="result-header section-block">
+      <div class="step-label">Your Regulated Voice Track</div>
+      <div class="result-name">
+        ${name.toUpperCase()}'S<br>
+        <span class="name-accent">${goalInfo.label.toUpperCase()}</span><br>
+        TRACK
+      </div>
+      <div class="result-identity-row">
+        ${roles.map(r => `<span class="identity-chip ${goalInfo.color}">${roleLabels[r]||r}</span>`).join('')}
+        <span class="identity-chip" style="background:var(--muted)">12 Months</span>
+        <span class="identity-chip" style="background:var(--muted)">${commitment} min/day</span>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-eyebrow">Your Diagnosis</div>
+      <div class="section-title">What We Found</div>
+      <p class="section-body">
+        Your primary fracture point is <strong>${press.title}</strong>. This is not a voice problem — it's a nervous system regulation pattern that shows up under load. 
+        ${getContextNote(goal, pressure, roles)}
+        We build from this fracture point first, then layer in your ${roles.map(r=>roleLabels[r]).join(', ')} identity tracks.
+      </p>
+    </div>
+
+    <div class="section-block">
+      <div class="section-eyebrow">Your First Drill — Start Today</div>
+      <div class="section-title">Day 1 Assignment</div>
+      <div class="drill-box">
+        <div class="drill-label">Fracture Point Training — ${press.title}</div>
+        <div class="drill-quote">${press.drill}</div>
+        <div class="drill-instruction">Record. Listen back. Note where regulation broke. That is your data point. Tomorrow we run it again, smoother.</div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-eyebrow">Your 12-Month Module Map</div>
+      <div class="section-title">Customized For Your Roles</div>
+      <div class="module-grid">
+        ${modules.map((m,i) => `
+          <div class="module-card">
+            <div class="module-num">Month ${i+1}</div>
+            <div class="module-name">${m.name}</div>
+            <div class="module-focus">${m.focus}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-eyebrow">Your Recommended Tier</div>
+      <div class="section-title">Where to Start on Mighty Networks</div>
+      <div class="tier-card">
+        <div class="tier-name">${tier.name}</div>
+        <div class="tier-price">${tier.price} · Regulated Voice Academy™</div>
+        <ul class="tier-includes">
+          ${tier.includes.map(i => `<li>${i}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+
+    ${sentence ? `
+    <div class="section-block">
+      <div class="section-eyebrow">Your Sentence — Your Data</div>
+      <div class="section-title">What the Body Said</div>
+      <p class="section-body">You wrote: <em>"${sentence}"</em><br><br>
+        ${interpretSentence(sentence, pressure, goal)} 
+        This becomes Month 9 material — we train the exact sentence until your nervous system treats the number as a line item, not a threat.
+      </p>
+    </div>` : ''}
+
+    <div class="section-block">
+      <div class="section-eyebrow">The Deeper Truth</div>
+      <div class="section-title">What We're Actually Training</div>
+      <p class="section-body">
+        This isn't a voice course. It's <strong>executive function under verbal demand</strong>. Retrieval stability. Cognitive compression. 
+        Nervous system regulation in public.<br><br>
+        The stakes you named — <strong>${getStakesLabel(stakes)}</strong> — are reachable. They are not a voice problem. 
+        They are a <em>value transmission problem</em>. And that is precisely what this system is designed to solve.<br><br>
+        <strong>A regulated nervous system that speaks with structural clarity.</strong> That is the work. Let's begin.
+      </p>
+    </div>
+
+    <div class="cta-block section-block">
+      <div class="cta-title">READY TO BEGIN, ${name.toUpperCase()}?</div>
+      <p class="cta-sub">Join Regulated Voice Academy™ on Mighty Networks and start Day 1 today.</p>
+      <a class="cta-btn" href="#">Join Your Track →</a>
+    </div>
+
+    <span class="restart-link" onclick="restart()">← Start over / build a different track</span>
+  `;
+
+  document.getElementById('resultContent').innerHTML = html;
+}
+
+function buildModules(roles, goal, commitment) {
+  const base = [
+    { name: 'BREATH IS THE BASE', focus: 'Diaphragm reset, sustained tone, nervous system regulation' },
+    { name: 'THINK IN ARCHITECTURE', focus: 'Eliminate rambling. 3-point frameworks, contrast framing' },
+    { name: 'RECALL WITHOUT NOTES', focus: 'Retrieval cues, anchor phrases, 60-sec summary drills' },
+  ];
+
+  const roleModules = {
+    scholar: { name: 'SCHOLAR AUTHORITY', focus: 'Precision without over-explaining, academic critique response' },
+    builder: { name: 'BUILDER CONVICTION', focus: 'Value propositions, funding language, no apologetic energy' },
+    public: { name: 'PUBLIC PRESENCE', focus: 'Narrative pacing, rhetorical control, silence as power' },
+    facilitator: { name: 'ROOM CONTROL', focus: 'Group energy management, transition clarity, resistance handling' },
+    operator: { name: 'MONEY VOICE', focus: 'Lower register authority, pause before number, financial pacing' }
+  };
+
+  // Build months 4-6 based on selected roles
+  const identityMonths = roles.slice(0, 3).map(r => roleModules[r] || roleModules.builder);
+  while (identityMonths.length < 3) identityMonths.push(roleModules.builder);
+
+  const advanced = [
+    { name: 'SPEAK UNDER LOAD', focus: 'Vocal resilience while walking, timed constraints, rapid Q&A' },
+    { name: 'LIVE FACILITATION', focus: 'SCO Games facilitation, group energy, de-escalation through tone' },
+    { name: 'NEGOTIATION VOICE', focus: 'Money tone, pause before number, redirect without over-talking' },
+    { name: 'SAME IDEA EVERY LENGTH', focus: '30s, 60s, 3min, 10min — compress without losing substance' },
+    { name: 'STAY REGULATED UNDER FIRE', focus: 'Mock defense, investor pushback, hostile Q&A resilience' },
+    { name: 'THE FULL VOICE', focus: 'Keynote, academic lecture, enterprise pitch, podcast monologue' }
+  ];
+
+  return [...base, ...identityMonths, ...advanced];
+}
+
+function getContextNote(goal, pressure, roles) {
+  const notes = {
+    'funding-rush': 'The moment money enters the conversation, pace collapses — this is identity expansion interference, not lack of ability. ',
+    'funding-pitch': 'Upward inflection on funding statements signals doubt. Funders read this as risk. We train it out. ',
+    'defense-blank': 'In high-stakes academic settings, retrieval drops under evaluative threat. This is cognitive load interference, not knowledge failure. ',
+    'authority-apologize': 'Softening language in leadership contexts costs you the room before the idea lands. ',
+    'presence-breathe': 'Breath-voice disconnect in recording environments is trainable with consistent diaphragm work. '
+  };
+  return notes[`${goal}-${pressure}`] || 'This pattern shows up most under evaluative pressure — exactly the conditions we simulate in training. ';
+}
+
+function interpretSentence(sentence, pressure, goal) {
+  const lower = sentence.toLowerCase();
+  if (lower.includes('stumble') || lower.includes('stammer')) {
+    return 'The stumble is information. Your nervous system tagged the statement as high-exposure. That charge is trainable. ';
+  } else if (lower.includes('rush') || lower.includes('fast') || lower.includes('quick')) {
+    return 'The rush is the nervous system trying to get through the vulnerable moment quickly. We slow it down — one segment at a time. ';
+  } else if (lower.includes('apprehensive') || lower.includes('anxious') || lower.includes('nervous')) {
+    return 'Apprehension is not failure. It is your body telling you this matters. We train in that exact state until it becomes signal, not obstacle. ';
+  } else if (lower.includes('fine') || lower.includes('ok') || lower.includes('good')) {
+    return 'Good — your baseline is more stable than you think. We now raise the specificity and the stakes until the sentence is as neutral as giving your name. ';
+  }
+  return 'Your body registered something when you said it. That registration is the exact place we begin training. ';
+}
+
+function getStakesLabel(stakes) {
+  const m = { capital:'funding and financial recognition', recognition:'expert recognition and academic legitimacy', influence:'the ability to move people to action', opportunity:'expanded platforms, partnerships, and invitations', confidence:'the confidence to fully occupy your voice' };
+  return m[stakes] || 'your full potential';
+}
+
+function revealSections() {
+  const blocks = document.querySelectorAll('.section-block');
+  blocks.forEach((block, i) => {
+    setTimeout(() => block.classList.add('revealed'), i * 180);
+  });
+}
+
+function restart() {
+  currentStep = 0;
+  answers = {};
+  Object.keys(multiSelects).forEach(k => delete multiSelects[k]);
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('landing').classList.add('active');
+}
+</script>
+</body>
+</html>
